@@ -1,0 +1,74 @@
+{
+  "request_id": "imgedit_006",
+  "timestamp": "2026-01-18T15:00:00Z",
+
+  "upload_columns": {
+    "column_a": {
+      "role": "base_scene",
+      "label": "Kolom A – Foto Utama",
+      "image_id": "A_01"
+    },
+    "column_b": {
+      "role": "insert_object",
+      "label": "Kolom B – Objek Tambahan",
+      "image_id": "B_01"
+    }
+  },
+
+  "user_prompt": {
+    "enabled": true,
+    "optional": true,
+    "input_type": "text",
+    "placeholder": "Contoh: posisikan cowok di samping cewek, suasana taman sore, natural",
+    "value": "Cowok berdiri di samping cewek, suasana taman sore hari, terlihat seperti foto asli",
+    "fallback_behavior": "use_auto_composition_if_empty"
+  },
+
+  "generation": {
+    "allow_multiple_results": true,
+    "on_generate": "append_to_results",
+    "max_results": 5,
+    "random_seed": "auto"
+  },
+
+  "auto_logic": {
+    "enabled": true,
+    "apply_when_prompt_empty": true,
+    "rules": {
+      "match_scale": true,
+      "match_pose": true,
+      "match_lighting": true,
+      "match_color": true,
+      "match_perspective": true
+    }
+  },
+
+  "results": {
+    "display": "horizontal_slider",
+    "storage": "session",
+    "items": []
+  },
+
+  "controls": {
+    "generate": true,
+
+    "reset": {
+      "enabled": true,
+      "behavior": "clear_all"
+    },
+
+    "download": {
+      "enabled": true,
+      "require_selection": true,
+      "formats": ["jpg", "png"]
+    }
+  },
+
+  "ui_hint": {
+    "flow_order": ["upload", "prompt_optional", "generate", "select_result", "download"],
+    "result_slider": {
+      "swipe": true,
+      "auto_focus_latest": true
+    }
+  }
+}
